@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ramo de Flores Pixel Art</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #fff0f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 0 8px;
+        }
+        .carta-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 240, 245, 0.98);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.7s;
+        }
+        .carta-overlay.oculto {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .carta-sobre {
+            background: #fff8fb;
+            border: 2px dashed #f8bbd0;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(139, 0, 75, 0.13);
+            padding: 44px 36px 36px 36px;
+            text-align: center;
+            color: #b85c8c;
+            font-size: 1.4rem;
+            font-weight: 500;
+            max-width: 90vw;
+            min-width: 260px;
+            min-height: 160px;
+            position: relative;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #fff, 2px 2px 4px #f8bbd0;
+            animation: carta-aparecer 1.2s;
+            overflow: hidden;
+        }
+        .carta-sobre::before {
+            content: "";
+            position: absolute;
+            top: -32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 60px;
+            background: linear-gradient(180deg, #f8bbd0 70%, #fff8fb 100%);
+            border-radius: 0 0 80px 80px/0 0 60px 60px;
+            z-index: 2;
+            box-shadow: 0 8px 16px #f8bbd0a0;
+        }
+        .carta-sobre .emoji-sobre {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 10px;
+            margin-top: -10px;
+            z-index: 3;
+            position: relative;
+            animation: latido 1.2s infinite;
+        }
+        @keyframes carta-aparecer {
+            from { opacity: 0; transform: scale(0.95);}
+            to { opacity: 1; transform: scale(1);}
+        }
+        .contenido-principal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: opacity 1.2s, transform 1.2s;
+            will-change: opacity, transform;
+        }
+        .contenido-principal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .ramo-contenedor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 520px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        img {
+            background: #fff8fb;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(139, 0, 75, 0.15);
+            margin-bottom: 30px;
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .mensaje {
+            font-size: 22px;
+            color: #b85c8c;
+            text-align: center;
+            max-width: 520px;
+            margin-top: 0;
+            line-height: 1.5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff8fb;
+            border-radius: 18px;
+            padding: 24px 18px 18px 18px;
+            box-shadow: 0 4px 16px rgba(139, 0, 75, 0.08);
+            border: 2px dashed #f8bbd0;
+            position: relative;
+            text-shadow: 1px 1px 0 #fff, 2px 2px 4px #f8bbd0;
+            word-break: break-word;
+        }
+        .firma-linea {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+        .firma {
+            font-size: 26px;
+            color: #d48a6e;
+            font-family: 'Pacifico', cursive;
+            font-style: normal;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 #fff, 2px 2px 4px #f8bbd0;
+            vertical-align: middle;
+            margin: 0;
+            padding: 0;
+            display: inline-block;
+        }
+        .corazon {
+            color: #e573a7;
+            font-size: 28px;
+            vertical-align: middle;
+            margin-left: 0;
+            text-shadow: 1px 1px 2px #fff;
+            animation: latido 1.2s infinite;
+            display: inline-block;
+            padding-bottom: 2px;
+        }
+        @keyframes latido {
+            0%, 100% { transform: scale(1);}
+            20% { transform: scale(1.2);}
+            40% { transform: scale(1);}
+        }
+        @media (max-width: 600px) {
+            .ramo-contenedor {
+                max-width: 98vw;
+            }
+            .mensaje {
+                font-size: 17px;
+                padding: 18px 6px 14px 6px;
+                max-width: 98vw;
+            }
+            .firma {
+                font-size: 20px;
+            }
+            .corazon {
+                font-size: 20px;
+            }
+            img {
+                max-width: 98vw;
+            }
+            .firma-linea {
+                gap: 4px;
+                margin-top: 6px;
+            }
+            .carta-sobre {
+                font-size: 1rem;
+                padding: 22px 8vw 18px 8vw;
+                min-width: 0;
+            }
+            .carta-sobre::before {
+                width: 80px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="carta-overlay" id="overlay">
+        <div class="carta-sobre" id="overlayBox">
+            <span class="emoji-sobre">✉️</span>
+            Esto es una sorpresa.<br>
+            <b>Presiona aquí para abrir la carta</b>
+        </div>
+    </div>
+    <div class="contenido-principal" id="contenidoPrincipal">
+        <div class="ramo-contenedor">
+            <img src="no.png" alt="Ramo de flores pixel art" />
+            <div class="mensaje">
+                Aunque hoy no sea una fecha marcada en el calendario,<br>
+                quiero regalarte este ramo porque tú haces especial cada uno de mis días.<br>
+                Eres mi momento favorito.
+                <div class="firma-linea">
+                    <span class="firma">Evelyn</span><span class="corazon">♥</span>
+                </div>
+            </div>
+        </div>
+        <audio id="musica" src="peor.mp3" loop></audio>
+    </div>
+    <script>
+        const overlay = document.getElementById('overlay');
+        const contenido = document.getElementById('contenidoPrincipal');
+        const musica = document.getElementById('musica');
+        const overlayBox = document.getElementById('overlayBox');
+
+        overlayBox.addEventListener('click', () => {
+            overlay.classList.add('oculto');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                contenido.classList.add('visible');
+            }, 700);
+            musica.play().catch(() => {});
+        });
+    </script>
+</body>
+</html>
